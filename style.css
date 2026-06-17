@@ -1,0 +1,675 @@
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    background:
+        radial-gradient(circle at top left, rgba(255, 54, 145, 0.22), transparent 28%),
+        radial-gradient(circle at top right, rgba(92, 75, 255, 0.22), transparent 30%),
+        linear-gradient(135deg, #120816, #211023, #32142c);
+    color: #f9edf5;
+    line-height: 1.6;
+}
+
+/* 상단 메뉴 */
+nav { 
+    background-color: rgba(18, 8, 22, 0.95); 
+    border-bottom: 1px solid rgba(255, 116, 190, 0.3); 
+    padding: 18px 40px;
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    position: fixed; 
+    width: 100%; 
+    top: 0; 
+    left: 0; 
+    z-index: 1000; 
+    backdrop-filter: blur(10px);
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: bold;
+    color: #ff7ac8;
+    letter-spacing: 3px;
+    text-shadow: 0 0 12px rgba(255, 122, 200, 0.65);
+}
+
+/* 메뉴 */
+nav ul,
+.menu {
+    list-style: none;
+    display: flex;
+    justify-content: flex-end;
+    width: auto;
+    gap: 35px;
+    white-space: nowrap;
+}
+
+nav ul li a,
+.menu li a {
+    text-decoration: none;
+    color: #f8e9f2;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+nav ul li a:hover,
+.menu li a:hover {
+    color: #ff7ac8;
+    text-shadow: 0 0 10px rgba(255, 122, 200, 0.8);
+}
+
+/* 햄버거 버튼 */
+#menu-toggle {
+    display: none;
+}
+
+.hamburger {
+    display: none;
+    font-size: 32px;
+    cursor: pointer;
+    color: #ff7ac8;
+}
+
+/* 메인 화면 */
+.hero{
+    background:
+        linear-gradient(rgba(20, 8, 25, 0.35), rgba(20, 8, 25, 0.82)),
+        radial-gradient(circle at center, rgba(255, 63, 155, 0.45), transparent 36%),
+        linear-gradient(135deg, #6d1643, #2a1b60, #111026);
+    color: white;
+    padding: 170px 20px 150px;
+    min-height: 650px;
+    text-align: center;
+    animation: fadeUP 1s ease-out;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.small-title{
+    font-size: 14px;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+    color: #ffc2e3;
+    font-weight: bold;
+    text-shadow: 0 0 10px rgba(255, 194, 227, 0.8);
+}
+
+.hero h1{
+    font-size: 48px;
+    margin-bottom: 20px;
+    line-height: 1.3;
+    color: #ffffff;
+    text-shadow: 0 0 18px rgba(255, 122, 200, 0.5);
+}
+
+.hero-description{
+    font-size: 18px;
+    width: 650px;
+    margin: 0 auto 30px auto;
+    color: #ffeaf6;
+}
+
+/* 버튼 */
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 30px;
+    text-decoration: none;
+    margin: 8px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.first{
+    background-color: #ff7ac8;
+    color: #1b0b20;
+    border: 2px solid #ff7ac8;
+}
+
+.first:hover {
+    background-color: #ffffff;
+    color: #8a1453;
+    transform: translate(0, -4px);
+    box-shadow: 0 0 18px rgba(255, 122, 200, 0.8);
+}
+
+.second{
+    border: 2px solid #ffc2e3;
+    color: #ffc2e3;
+    background-color: transparent;
+}
+
+.second:hover {
+    background-color: #ffc2e3;
+    color: #1b0b20;
+    transform: translate(0, -4px);
+    box-shadow: 0 0 18px rgba(255, 194, 227, 0.7);
+}
+
+/* 공통 섹션 */
+section {
+    background-color: rgba(255, 250, 254, 0.96);
+    color: #2b1724;
+    width: 1000px;
+    margin: 60px auto;
+    padding: 40px;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 122, 200, 0.35);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.28);
+}
+
+section h2 {
+    font-size: 28px;
+    margin-bottom: 30px;
+    color: #8a1453;
+}
+
+/* 렌즈 키워드 */
+.skills span {
+    display: inline-block;
+    background: linear-gradient(135deg, #ffe2f2, #e9e0ff);
+    padding: 8px 14px;
+    border-radius: 20px;
+    margin: 5px;
+    font-size: 14px;
+    color: #8a1453;
+    font-weight: bold;
+    border: 1px solid #f5acd2;
+}
+
+#service ul{
+    font-size: 18px;
+    padding-left: 25px;
+}
+
+#service li{
+    margin-bottom: 10px;
+}
+
+/* 상품 카드 */
+.protfolio-grid {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.card {
+    width: 270px;
+    border: 1px solid rgba(255, 122, 200, 0.4);
+    border-radius: 22px;
+    padding: 20px;
+    background: linear-gradient(180deg, #fff9fd, #f7eaf6);
+    transition: box-shadow 0.3s, transform 0.3s;
+}
+
+.card:hover{
+    box-shadow: 0 14px 32px rgba(138, 20, 83, 0.28);
+    transform: translate(0, -8px);
+}
+
+.card h3 {
+    color: #48152f;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #5c4653;
+    margin-bottom: 12px;
+}
+
+.card strong {
+    color: #d91b7b;
+    font-size: 18px;
+}
+
+.card a {
+    color: #9d1d5d;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.card a:hover {
+    color: #d91b7b;
+    text-decoration: underline;
+}
+
+/* 상품 이미지 */
+.product-img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    border: 1px solid rgba(255, 122, 200, 0.35);
+}
+
+/* 상품 이미지 영역 */
+.card-image {
+    color: #ffc2e3;
+    height: 140px;
+    background: linear-gradient(135deg, #28134d, #8a1453, #d91b7b);
+    border-radius: 16px;
+    font-size: 22px;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 18px;
+    letter-spacing: 2px;
+}
+
+/* 상세 상품 영역 */
+#detail .card {
+    width: 100%;
+    background: linear-gradient(180deg, #fff9fd, #f7eaf6);
+    border: 1px solid rgba(255, 122, 200, 0.4);
+}
+
+#detail .card-image {
+    height: 200px;
+    background: linear-gradient(135deg, #28134d, #8a1453, #d91b7b);
+    color: white;
+}
+
+/* 문의 폼 */
+.contact-form {
+    display: block;
+    margin-top: 16px;
+    margin-bottom: 8px;
+    color: #3a2330;
+    font-weight: bold;
+}
+
+.contact-form label {
+    display: block;
+    margin-top: 16px;
+    margin-bottom: 8px;
+}
+
+.contact-form input, 
+.contact-form select, 
+.contact-form textarea{
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #e8b4d0;
+    border-radius: 12px;
+    font-size: 15px;
+    background-color: #fffafd;
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: #d91b7b;
+    box-shadow: 0 0 0 3px rgba(217, 27, 123, 0.18);
+}
+
+.contact-form input[type="submit"] {
+    margin-top: 20px;
+    background-color: #8a1453;
+    color: white;
+    width: 200px;
+    font-size: 16px;
+    border: none;
+    padding: 14px 24px;
+    transition: background-color 0.3s, transform 0.3s;
+    cursor: pointer;
+}
+
+.contact-form input[type="submit"]:hover {
+    background-color: #d91b7b;
+    transform: translate(0,-4px);
+}
+
+/* 자세히 보기 상세페이지 */
+.detail-page {
+    width: 100%;
+    margin: 0;
+    padding: 130px 10% 80px;
+    background:
+        radial-gradient(circle at top left, rgba(255, 54, 145, 0.22), transparent 30%),
+        linear-gradient(135deg, #120816, #211023, #32142c);
+    box-shadow: none;
+    border-radius: 0;
+}
+
+.detail-box {
+    max-width: 900px;
+    margin: 0 auto;
+    background-color: rgba(255, 250, 254, 0.97);
+    padding: 50px;
+    border-radius: 25px;
+    border: 1px solid rgba(255, 122, 200, 0.35);
+    box-shadow: 0 14px 40px rgba(0,0,0,0.28);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.detail-image-area {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.detail-img {
+    width: 100%;
+    max-width: 430px;
+    height: auto;
+    object-fit: contain;
+    border-radius: 20px;
+    display: block;
+    border: 1px solid rgba(255, 122, 200, 0.35);
+}
+
+.detail-text {
+    width: 100%;
+    max-width: 650px;
+}
+
+.detail-text h1 {
+    font-size: 36px;
+    margin: 10px 0 20px;
+    color: #48152f;
+}
+
+.detail-description {
+    line-height: 1.8;
+    margin-bottom: 25px;
+    color: #4b3442;
+}
+
+.detail-list {
+    display: inline-block;
+    text-align: left;
+    margin-bottom: 20px;
+    padding-left: 20px;
+}
+
+.detail-list li {
+    margin-bottom: 8px;
+}
+
+.price {
+    font-size: 22px;
+    color: #d91b7b;
+    margin-bottom: 20px;
+}
+
+.detail-btns {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.detail-btns .btn {
+    white-space: nowrap;
+}
+
+/* 상세페이지 버튼 수정 */
+.detail-btns .first {
+    background-color: #ffffff;
+    color: #8a1453;
+    border: 2px solid #8a1453;
+}
+
+.detail-btns .first:hover {
+    background-color: #8a1453;
+    color: #ffffff;
+}
+
+.detail-btns .second {
+    background-color: #8a1453;
+    color: #ffffff;
+    border: 2px solid #8a1453;
+}
+
+.detail-btns .second:hover {
+    background-color: #d91b7b;
+    color: #ffffff;
+    border-color: #d91b7b;
+}
+
+/* 인기 상품 이미지 */
+.best-img {
+    width: 100%;
+    max-width: 520px;
+    height: auto;
+    object-fit: contain;
+    border-radius: 15px;
+    margin: 0 auto 20px auto;
+    display: block;
+    align-self: center;
+    border: 1px solid rgba(255, 122, 200, 0.35);
+}
+
+/* 하단 */
+footer{
+    text-align: center;
+    padding: 30px 20px;
+    color: #f3c8df;
+    font-size: 14px;
+}
+
+/* 애니메이션 */
+@keyframes fadeUP {
+    from{
+        opacity: 0;
+        transform: translate(0, 25px);
+    }
+    to{
+        opacity: 1;
+        transform: translate(0, 0);
+    }
+}
+
+/* 반응형 */
+@media screen and (max-width: 1050px) {
+    section {
+        width: 90%;
+    }
+
+    .hero-description {
+        width: 90%;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    nav {
+        flex-direction: row;
+        gap: 0;
+        padding: 15px 24px;
+    }
+
+    nav ul,
+    .menu {
+        width: auto;
+        justify-content: flex-end;
+        gap: 18px;
+        font-size: 14px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    section {
+        padding: 30px;
+    }
+
+    .card {
+        width: 100%;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    nav {
+        flex-direction: row;
+        position: fixed;
+        padding: 18px 24px;
+    }
+
+    .hamburger {
+        display: block;
+    }
+
+    nav ul,
+    .menu {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        background-color: rgba(18, 8, 22, 0.98);
+        padding: 20px;
+        border-top: 1px solid rgba(255, 122, 200, 0.3);
+        text-align: center;
+        gap: 15px;
+    }
+
+    #menu-toggle:checked + .hamburger + .menu {
+        display: flex;
+    }
+
+    .hero {
+        padding: 120px 20px 80px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .hero-description {
+        font-size: 16px;
+        width: 100%;
+    }
+
+    section {
+        width: 90%;
+        padding: 25px;
+    }
+
+    .product-img {
+        height: 220px;
+    }
+
+    .detail-page {
+        width: 100%;
+        padding: 100px 6% 60px;
+    }
+
+    .detail-box {
+        flex-direction: column;
+        padding: 25px;
+        gap: 25px;
+    }
+
+    .detail-image-area,
+    .detail-text {
+        width: 100%;
+    }
+
+    .detail-img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .detail-text h1 {
+        font-size: 30px;
+    }
+
+    .detail-btns {
+        flex-direction: column;
+    }
+}
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 140px;
+}
+
+#about,
+#service,
+#portfolio,
+#contact {
+    scroll-margin-top: 140px;
+}
+
+/* 렌즈 도수 옵션 */
+.lens-option {
+    margin: 20px auto 10px;
+    text-align: left;
+    max-width: 320px;
+}
+
+.lens-option label {
+    display: block;
+    font-weight: bold;
+    color: #8a1453;
+    margin-bottom: 8px;
+}
+
+.lens-option select {
+    width: 100%;
+    padding: 13px 16px;
+    border: 1px solid #e8b4d0;
+    border-radius: 12px;
+    background-color: #fffafd;
+    color: #3a2330;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.lens-option select:focus {
+    outline: none;
+    border-color: #d91b7b;
+    box-shadow: 0 0 0 3px rgba(217, 27, 123, 0.18);
+}
+
+/* 햄버거 */
+#menu-toggle{
+    display: none;
+}
+
+.hamburger {
+    font-size: 30px;
+    display: none;
+}
+
+@media (max-width:600px) {
+    .hamburger{
+        display: block;
+    }
+
+    .menu{
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 60px;
+        right: 0;
+        left: auto;
+        width: 200px;
+        background-color: linear-gradient(135deg, #18081f, #3a1232, #74194d);
+        padding: 20px;
+    }
+
+    #menu-toggle:checked + .hamburger +
+    .menu{
+        display: flex;
+    }
+
+}
